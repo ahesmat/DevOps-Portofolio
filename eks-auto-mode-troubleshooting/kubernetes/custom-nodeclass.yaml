@@ -1,0 +1,25 @@
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+  name: custom-nodeclass
+spec:
+  role: AmazonEKSAutoNodeRole
+
+  ephemeralStorage:
+    iops: 3000
+    size: 80Gi
+    throughput: 125
+
+  networkPolicy: DefaultAllow
+  networkPolicyEventLogs: Disabled
+  snatPolicy: Random
+
+  securityGroupSelectorTerms:
+    - id: sg-REPLACE_WITH_SECURITY_GROUP_ID
+
+  subnetSelectorTerms:
+    - id: subnet-REPLACE_WITH_SUBNET_ID_1
+    - id: subnet-REPLACE_WITH_SUBNET_ID_2
+    - id: subnet-REPLACE_WITH_SUBNET_ID_3
+    - id: subnet-REPLACE_WITH_SUBNET_ID_4
+    - id: subnet-REPLACE_WITH_SUBNET_ID_5
