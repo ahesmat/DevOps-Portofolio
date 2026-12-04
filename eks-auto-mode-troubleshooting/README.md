@@ -8,6 +8,30 @@ During the initial deployment, EC2 worker instances were successfully provisione
 
 The issue was investigated across multiple infrastructure layers and resolved without recreating the EKS cluster.
 
+## Project Documentation
+
+| Document | Description |
+|---|---|
+| [Architecture](architecture.md) | Original and corrected infrastructure architecture |
+| [Root Cause Analysis](troubleshooting/root-cause-analysis.md) | Detailed investigation and remediation |
+| [Error Logs](troubleshooting/sanitized-error-logs.txt) | Sanitized evidence of the IAM failure |
+| [Validation Results](troubleshooting/validation-results.md) | Evidence of successful worker node registration |
+| [IAM Trust Policy](iam/node-trust-policy.json) | EC2 worker node trust configuration |
+| [IAM Automation Script](iam/create-node-role.sh) | Reusable IAM and EKS access configuration |
+| [NodeClass](kubernetes/custom-nodeclass.yaml) | AWS infrastructure configuration |
+| [NodePool](kubernetes/custom-nodepool.yaml) | Automated worker node provisioning |
+| [NGINX Deployment](kubernetes/nginx-deployment.yaml) | Application deployment manifest |
+| [Cleanup](cleanup.md) | Infrastructure cleanup procedures |
+
+## Implementation Notes
+
+This project was completed as an AI-assisted hands-on troubleshooting exercise in an AWS sandbox.
+
+The remediation was validated against a running EKS cluster. The consolidated automation script and standalone deployment manifest have not been independently tested end to end.
+
+Environment-specific networking identifiers have been replaced with placeholders in the published manifests.
+
+
 ## Objectives
 
 - Provision an Amazon EKS cluster using Auto Mode.
